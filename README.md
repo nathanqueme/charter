@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/r28ai/charter/main/docs/images/charter-mark-144.png" alt="" width="72" height="72">
+<img src="https://raw.githubusercontent.com/nathanqueme/charter/main/docs/images/charter-mark-144.png" alt="" width="72" height="72">
 
 <h3>A library for shipping agents to production, built for the parts that break.</h3>
 
 <p>
 <a href="#try-it">Try it</a> ·
 <a href="https://docs.r28.ai/charter/start/quickstart">Quickstart</a> ·
-<a href="https://github.com/r28ai/charter/tree/main/examples">Examples</a> ·
+<a href="https://github.com/nathanqueme/charter/tree/main/examples">Examples</a> ·
 <a href="https://docs.r28.ai/charter">Documentation</a> ·
 <a href="https://docs.r28.ai/charter/start/coding-agents">Coding agents</a> ·
 <a href="https://docs.r28.ai/charter/packs/overview">Packs</a>
@@ -16,8 +16,8 @@
 <p>
 <a href="https://pypi.org/project/charter-ai/"><img src="https://img.shields.io/pypi/v/charter-ai?v=13" alt="PyPI"></a>
 <a href="https://pypi.org/project/charter-ai/"><img src="https://img.shields.io/pypi/pyversions/charter-ai" alt="Python versions"></a>
-<a href="https://github.com/r28ai/charter/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License"></a>
-<a href="https://github.com/r28ai/charter/actions/workflows/ci.yml"><img src="https://github.com/r28ai/charter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="https://github.com/nathanqueme/charter/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License"></a>
+<a href="https://github.com/nathanqueme/charter/actions/workflows/ci.yml"><img src="https://github.com/nathanqueme/charter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="https://docs.r28.ai/charter"><img src="https://img.shields.io/badge/docs-docs.r28.ai-blue" alt="Docs"></a>
 </p>
 
@@ -140,14 +140,14 @@ The model fills in `order_id` and nothing else. A model talked into naming anoth
 order is refused before anything is sent, and so is a call your app made without saying whose
 it is. The map comes from the same declarations the runtime executes: commit it, and a change
 to what your agent can reach is a diff in review, the list your customer's security team asks
-for. [`14_act_for_one_customer.py`](https://github.com/r28ai/charter/blob/main/examples/basics/14_act_for_one_customer.py)
+for. [`14_act_for_one_customer.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/14_act_for_one_customer.py)
 runs it, and [per-call context](https://docs.r28.ai/charter/tools/wire-contract#per-call-context)
 has the rest.
 
 ## Your rules on any field
 
 Each tool mirrors the API field by field, so your
-[coding agent](https://github.com/r28ai/charter/blob/main/skills/declaring-charter-tools/SKILL.md)
+[coding agent](https://github.com/nathanqueme/charter/blob/main/skills/declaring-charter-tools/SKILL.md)
 can check it against the API's docs. Your own rules go on the same fields: a limit, an allowed
 list, or any check you can write in Python. Charter builds the request from the model, and a
 unit test can check every rule without anything reaching the API.
@@ -233,18 +233,18 @@ It can fix the call or stop; Charter never improvises.
 
 ## Examples
 
-[`examples/basics/`](https://github.com/r28ai/charter/tree/main/examples/basics) has fourteen
+[`examples/basics/`](https://github.com/nathanqueme/charter/tree/main/examples/basics) has fourteen
 short scripts, numbered in reading order, and none of them needs a key or an account.
 
 | Example | Shows |
 |---|---|
-| [`03_errors_for_the_model.py`](https://github.com/r28ai/charter/blob/main/examples/basics/03_errors_for_the_model.py) | A bad argument refused before sending, with a fix the model can apply |
-| [`08_many_tools.py`](https://github.com/r28ai/charter/blob/main/examples/basics/08_many_tools.py) | 1061 tools in one session, starting from 7,935 tokens |
-| [`11_one_tool_per_plan.py`](https://github.com/r28ai/charter/blob/main/examples/basics/11_one_tool_per_plan.py) | One tool with a different field set per plan |
-| [`14_act_for_one_customer.py`](https://github.com/r28ai/charter/blob/main/examples/basics/14_act_for_one_customer.py) | Your app says whose account each call is for: another customer's order is refused |
-| [`use_a_pack.py`](https://github.com/r28ai/charter/blob/main/examples/connect/use_a_pack.py) | A shipped tool, with your GitHub token: GitHub sends 346.6 KB, the model gets 10.7 KB |
-| [`openai_loop.py`](https://github.com/r28ai/charter/blob/main/examples/frameworks/openai_loop.py) | Tools in Charter's own agent loop, with any OpenAI-compatible model (needs a model key) |
-| [`connect/`](https://github.com/r28ai/charter/tree/main/examples/connect) | Your own account and your users', by OAuth or API key |
+| [`03_errors_for_the_model.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/03_errors_for_the_model.py) | A bad argument refused before sending, with a fix the model can apply |
+| [`08_many_tools.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/08_many_tools.py) | 1061 tools in one session, starting from 7,935 tokens |
+| [`11_one_tool_per_plan.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/11_one_tool_per_plan.py) | One tool with a different field set per plan |
+| [`14_act_for_one_customer.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/14_act_for_one_customer.py) | Your app says whose account each call is for: another customer's order is refused |
+| [`use_a_pack.py`](https://github.com/nathanqueme/charter/blob/main/examples/connect/use_a_pack.py) | A shipped tool, with your GitHub token: GitHub sends 346.6 KB, the model gets 10.7 KB |
+| [`openai_loop.py`](https://github.com/nathanqueme/charter/blob/main/examples/frameworks/openai_loop.py) | Tools in Charter's own agent loop, with any OpenAI-compatible model (needs a model key) |
+| [`connect/`](https://github.com/nathanqueme/charter/tree/main/examples/connect) | Your own account and your users', by OAuth or API key |
 
 ## Shape a tool
 
@@ -298,8 +298,8 @@ schema_tokens(issues_list_triage)    # 3933
 Keep `team.key`, not `team`: a whole relation brings the recursive filter back and lands you at 47,621 tokens.
 The shipped `linear.issues_list` is curated at 8,428 tokens.
 
-See also [`06_cut_a_tool.py`](https://github.com/r28ai/charter/blob/main/examples/basics/06_cut_a_tool.py), and
-[`09_rules_on_fields.py`](https://github.com/r28ai/charter/blob/main/examples/basics/09_rules_on_fields.py) for hints on a single field
+See also [`06_cut_a_tool.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/06_cut_a_tool.py), and
+[`09_rules_on_fields.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/09_rules_on_fields.py) for hints on a single field
 instead of in the system prompt.
 
 ## Control what goes out
@@ -340,14 +340,14 @@ scopes_for([gmail.threads_delete])   # ['https://mail.google.com/']
 
 More controls:
 
-- `pin` sets a value the model can't see or change ([`10_pin_a_value.py`](https://github.com/r28ai/charter/blob/main/examples/basics/10_pin_a_value.py))
-- `Mode` gives a tool different fields per plan or region ([`11_one_tool_per_plan.py`](https://github.com/r28ai/charter/blob/main/examples/basics/11_one_tool_per_plan.py))
-- `egress_map` lists everything the model can reach, for code review ([`13_review_the_boundary.py`](https://github.com/r28ai/charter/blob/main/examples/basics/13_review_the_boundary.py))
+- `pin` sets a value the model can't see or change ([`10_pin_a_value.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/10_pin_a_value.py))
+- `Mode` gives a tool different fields per plan or region ([`11_one_tool_per_plan.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/11_one_tool_per_plan.py))
+- `egress_map` lists everything the model can reach, for code review ([`13_review_the_boundary.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/13_review_the_boundary.py))
 
 ## Control what comes back
 
 Packs trim their responses by default, and you can do the same on your own tools with
-`response_handler` ([`04_trim_responses.py`](https://github.com/r28ai/charter/blob/main/examples/basics/04_trim_responses.py)). Some APIs answer a failure with
+`response_handler` ([`04_trim_responses.py`](https://github.com/nathanqueme/charter/blob/main/examples/basics/04_trim_responses.py)). Some APIs answer a failure with
 `200`, like Slack's `{"ok": false}` or a GraphQL `errors` list. An `Envelope` turns those
 into errors:
 
@@ -369,16 +369,16 @@ tools = to_openai_tools(session)  # function definitions for any chat-completion
 ```
 
 - `charter.adapters.openai.run()` runs the tool-calling loop with any OpenAI-compatible
-  client ([`openai_loop.py`](https://github.com/r28ai/charter/blob/main/examples/frameworks/openai_loop.py))
+  client ([`openai_loop.py`](https://github.com/nathanqueme/charter/blob/main/examples/frameworks/openai_loop.py))
 - `CharterMiddleware` adds a session to a LangChain agent
-  ([`frameworks/`](https://github.com/r28ai/charter/tree/main/examples/frameworks))
+  ([`frameworks/`](https://github.com/nathanqueme/charter/tree/main/examples/frameworks))
 - `charter-mcp --pack gmail` serves a pack over MCP
 
 ## Ready-made tools
 
 1061 tools across eighteen APIs ship with Charter, from Gmail and Slack to Stripe and Linear
 ([full list](https://docs.r28.ai/charter/packs/overview#coverage)). You can extend them with
-your own tools, [request a pack](https://github.com/r28ai/charter/issues), and [contributions are welcome](https://github.com/r28ai/charter/blob/main/CONTRIBUTING.md).
+your own tools, [request a pack](https://github.com/nathanqueme/charter/issues), and [contributions are welcome](https://github.com/nathanqueme/charter/blob/main/CONTRIBUTING.md).
 
 ## How Charter compares
 
@@ -423,7 +423,7 @@ See [limitations](https://docs.r28.ai/charter/guarantees/limitations).
 | **Credentials** | [Getting the grant](https://docs.r28.ai/charter/auth/oauth-flow) · [Authorization servers](https://docs.r28.ai/charter/auth/authorization-servers) · [API keys](https://docs.r28.ai/charter/auth/api-key-tool-factory) |
 | **Running it** | [What a call cost](https://docs.r28.ai/charter/running/observability) · [Adapters and MCP](https://docs.r28.ai/charter/using/adapters) · [Errors](https://docs.r28.ai/charter/running/tool-validation-error-handling) |
 | **Guarantees** | [Conformance](https://docs.r28.ai/charter/guarantees/conformance) · [Measured results](https://docs.r28.ai/charter/guarantees/measured-results) · [Limitations](https://docs.r28.ai/charter/guarantees/limitations) |
-| **Reference** | [API reference](https://docs.r28.ai/charter/reference/overview) · [AGENTS.md](https://github.com/r28ai/charter/blob/main/AGENTS.md) |
+| **Reference** | [API reference](https://docs.r28.ai/charter/reference/overview) · [AGENTS.md](https://github.com/nathanqueme/charter/blob/main/AGENTS.md) |
 
 ## Contributing
 
@@ -435,13 +435,13 @@ uv run ruff check src tests examples
 uv run pyright --project . --pythonpath .venv/bin/python src
 ```
 
-See [`CONTRIBUTING.md`](https://github.com/r28ai/charter/blob/main/CONTRIBUTING.md) for how
-to contribute, and [`AGENTS.md`](https://github.com/r28ai/charter/blob/main/AGENTS.md) for
+See [`CONTRIBUTING.md`](https://github.com/nathanqueme/charter/blob/main/CONTRIBUTING.md) for how
+to contribute, and [`AGENTS.md`](https://github.com/nathanqueme/charter/blob/main/AGENTS.md) for
 the codebase rules.
 
 ## License
 
-Apache 2.0. See [LICENSE](https://github.com/r28ai/charter/blob/main/LICENSE) and [NOTICE](https://github.com/r28ai/charter/blob/main/NOTICE).
+Apache 2.0. See [LICENSE](https://github.com/nathanqueme/charter/blob/main/LICENSE) and [NOTICE](https://github.com/nathanqueme/charter/blob/main/NOTICE).
 
 Charter is built by [R28](https://r28.ai). Using it for something real? DM
 [@NathanQueme](https://x.com/NathanQueme) or email [nathan@r28.ai](mailto:nathan@r28.ai).

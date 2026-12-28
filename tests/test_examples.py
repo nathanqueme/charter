@@ -219,7 +219,7 @@ def test_hello_tool_shows_the_schema_then_what_was_sent(capsys):
 def test_use_a_pack_trims_then_hands_back_everything_then_parses(monkeypatch, capsys):
     monkeypatch.setenv("GITHUB_TOKEN", "ghp_test")
     runs = [{"name": "CI", "run_number": n, "conclusion": "success", "id": n} for n in (108, 107)]
-    route = respx.get(f"{GITHUB}/repos/r28ai/charter/actions/runs").respond(
+    route = respx.get(f"{GITHUB}/repos/nathanqueme/charter/actions/runs").respond(
         json={"total_count": 2, "workflow_runs": runs}
     )
     _load("connect/use_a_pack")

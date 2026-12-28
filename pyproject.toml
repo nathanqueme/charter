@@ -57,11 +57,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/r28ai/charter"
+Homepage = "https://github.com/nathanqueme/charter"
 Documentation = "https://docs.r28.ai/charter"
-Repository = "https://github.com/r28ai/charter"
-Issues = "https://github.com/r28ai/charter/issues"
-Changelog = "https://github.com/r28ai/charter/blob/main/CHANGELOG.md"
+Repository = "https://github.com/nathanqueme/charter"
+Issues = "https://github.com/nathanqueme/charter/issues"
+Changelog = "https://github.com/nathanqueme/charter/blob/main/CHANGELOG.md"
 
 # `charter-mcp`, so a client config can launch the server without knowing which
 # Python has Charter installed: `uvx --from 'charter-ai[mcp]' charter-mcp`.

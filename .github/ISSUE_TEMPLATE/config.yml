@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/r28ai/charter/blob/main/SECURITY.md
+    url: https://github.com/nathanqueme/charter/blob/main/SECURITY.md
     about: Do not open a public issue. Email security@r28.ai.
   - name: Writing a pack
-    url: https://github.com/r28ai/charter/blob/main/skills/declaring-charter-tools/SKILL.md
+    url: https://github.com/nathanqueme/charter/blob/main/skills/declaring-charter-tools/SKILL.md
     about: The checklist that makes a pack correct rather than merely working.

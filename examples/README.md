@@ -7,7 +7,7 @@ pip install charter-ai
 python examples/basics/01_hello_tool.py
 
 # or straight from its URL, with nothing installed
-uv run --with charter-ai https://raw.githubusercontent.com/r28ai/charter/main/examples/basics/01_hello_tool.py
+uv run --with charter-ai https://raw.githubusercontent.com/nathanqueme/charter/main/examples/basics/01_hello_tool.py
 ```
 
 ## Basics
@@ -57,7 +57,7 @@ GitHub token: GitHub sends 346.6 KB, the pack hands on 10.7 KB. Turn that off, o
 
 ## Full agents built on Charter
 
-- [Shipmate](https://github.com/r28ai/shipmate): an open-source assistant in your terminal
+- [Shipmate](https://github.com/nathanqueme/shipmate): an open-source assistant in your terminal
   that reads your email, calendar, GitHub, Slack and Linear, and asks before it changes
   anything.
 - MCP servers, one per job: [chief of staff](https://github.com/r28ai/chief-of-staff-mcp),

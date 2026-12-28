@@ -44,7 +44,7 @@ SKILL_MD = DOCS / ".mintlify" / "skills" / "declaring-charter-tools" / "SKILL.md
 SKILL_SOURCE = ROOT / "skills" / "declaring-charter-tools" / "SKILL.md"
 
 SITE = "https://docs.r28.ai/charter"
-REPO = "https://github.com/r28ai/charter/blob/main"
+REPO = "https://github.com/nathanqueme/charter/blob/main"
 
 START = "<!-- generated: pages start -->"
 END = "<!-- generated: pages end -->"

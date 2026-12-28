@@ -83,9 +83,9 @@ jobs:
           fetch-depth: 0
 
       # The binary rather than gitleaks-action, which needs a GITLEAKS_LICENSE
-      # secret for every repository owned by an organization, and this one is
-      # owned by r28ai. The key is free, but a job that fails closed on a
-      # missing secret is a worse gate than one that needs no secret at all.
+      # secret for every repository owned by an organization. This one is owned
+      # by a person now, but a job that fails closed on a missing secret is a
+      # worse gate than one that needs no secret at all, whoever owns it.
       # Unpacked outside the checkout so the binary is not part of the tree it
       # then scans.
       - name: Install gitleaks

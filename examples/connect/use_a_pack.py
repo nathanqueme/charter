@@ -11,7 +11,7 @@ logging.basicConfig(format="%(message)s")
 logging.getLogger("charter").setLevel(logging.INFO)
 
 runs = github.actions_list_workflow_runs
-repo = {"owner": "r28ai", "repo": "charter"}
+repo = {"owner": "nathanqueme", "repo": "charter"}
 
 latest = runs.invoke(repo)["workflow_runs"][0]
 print(f"Latest CI run: {latest['name']} #{latest['run_number']}, {latest['conclusion']}")

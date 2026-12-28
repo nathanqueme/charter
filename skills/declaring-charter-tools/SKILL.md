@@ -24,7 +24,7 @@ it is the difference between an afternoon and a week.
 
 **If there is a spec, generate the draft instead of typing it.**
 `charter draft <spec> --pack <name>`
-([`charter/draft/`](https://github.com/r28ai/charter/tree/main/src/charter/draft),
+([`charter/draft/`](https://github.com/nathanqueme/charter/tree/main/src/charter/draft),
 which `pip install charter-ai` installs; in Charter's repository,
 `scripts/openapi_to_pack.py` and `scripts/graphql_to_pack.py` run it into
 `src/charter/packs/`) reads OpenAPI 3.0, 3.1, Swagger 2.0 and Google discovery
@@ -42,7 +42,7 @@ edit the draft directly, as you would any pack — an `Undocumented` for a param
 the spec left blank, a `ConflictsWith` for a rule written in prose, a validator, a
 better tool description, the pack docstring. The draft sets `API_VERSION` and
 `SPEC_URL` from the spec; check both. When the vendor's spec changes later,
-[`scripts/compare_pack_to_spec.py`](https://github.com/r28ai/charter/blob/main/scripts/compare_pack_to_spec.py)
+[`scripts/compare_pack_to_spec.py`](https://github.com/nathanqueme/charter/blob/main/scripts/compare_pack_to_spec.py)
 compares the pack with the spec of its version and lists what moved; the
 generator will not write over a pack that exists. The `luma` pack is the worked
 example.

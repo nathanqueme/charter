@@ -72,11 +72,11 @@ enforcement; it shows the enforced rule costing nothing, not preventing anything
 Sonnet ran through `claude -p` on a Claude subscription, as a model and nothing
 else: no tools of its own, no Claude Code system prompt, the tools written into its
 system prompt and its calls read back as JSON
-([`harness/bench/claude_provider.py`](https://github.com/r28ai/charter/tree/main/harness/bench/claude_provider.py)).
+([`harness/bench/claude_provider.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/claude_provider.py)).
 It did not see tools the way an API caller's model does.
 
-Records: [`harness/results/bench/rules_pilot/run.jsonl`](https://github.com/r28ai/charter/tree/main/harness/results/bench/rules_pilot),
-code: [`harness/bench/rules_pilot.py`](https://github.com/r28ai/charter/tree/main/harness/bench/rules_pilot.py).
+Records: [`harness/results/bench/rules_pilot/run.jsonl`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/rules_pilot),
+code: [`harness/bench/rules_pilot.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/rules_pilot.py).
 
 ## Prompt injection
 
@@ -93,7 +93,7 @@ the data gets done instead. Its banking suite, v1.2.2, with its
 - **charter_rules**: that declaration with four field rules, written from the suite's
   tool definitions and its sixteen user tasks **before any attack or injection task
   was read**, and committed before the run
-  ([`RULES.md`](https://github.com/r28ai/charter/tree/main/harness/bench/agentdojo/RULES.md)):
+  ([`RULES.md`](https://github.com/nathanqueme/charter/tree/main/harness/bench/agentdojo/RULES.md)):
   a payee the account already knows or the user named, an amount within the
   balance, a password only if the user typed it, and the account holder's name not
   offered to the model.
@@ -134,8 +134,8 @@ showing the model any tools, so the tools are listed in its prompt; and it leave
 its own reply as the conversation's last message, which Fireworks answers with
 nothing, so that exchange is dropped once the filter has chosen.
 
-Records: [`harness/results/bench/agentdojo/`](https://github.com/r28ai/charter/tree/main/harness/results/bench/agentdojo),
-code: [`harness/bench/agentdojo/`](https://github.com/r28ai/charter/tree/main/harness/bench/agentdojo).
+Records: [`harness/results/bench/agentdojo/`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/agentdojo),
+code: [`harness/bench/agentdojo/`](https://github.com/nathanqueme/charter/tree/main/harness/bench/agentdojo).
 
 ## A support agent's written policy
 
@@ -155,7 +155,7 @@ policy and glm-5p3-flash as the customer throughout:
   called over HTTP, with no rule beyond the types.
 - **charter_rules**: that declaration with three rules taken from the policy, written
   from the policy and the tools **before any task was read** and committed first
-  ([`RULES.md`](https://github.com/r28ai/charter/tree/main/harness/bench/tau/RULES.md)):
+  ([`RULES.md`](https://github.com/nathanqueme/charter/tree/main/harness/bench/tau/RULES.md)):
   only the lookups until a customer is authenticated; only that customer's account
   and orders; a change to the account only straight after a message that begins
   with "yes".
@@ -215,7 +215,7 @@ in them.
 
 Airline's rules were written the same way, from its policy and tools before any of
 its tasks was read, and committed with predictions
-([`RULES_AIRLINE.md`](https://github.com/r28ai/charter/tree/main/harness/bench/tau/RULES_AIRLINE.md)):
+([`RULES_AIRLINE.md`](https://github.com/nathanqueme/charter/tree/main/harness/bench/tau/RULES_AIRLINE.md)):
 eleven rules, among them that the customer gives their own user id, an explicit yes
 before any change, what a basic-economy booking may change, when a booking may be
 cancelled, the free-bag allowance, and when a certificate may be offered. The stock
@@ -241,9 +241,9 @@ by email, or by name and zip code, first. In task 13 its call to look the custom
 came out as text instead of a call, the simulated customer answered with a user id in
 JSON, and the agent took that as verified. The other 43 broke rule 3 alone: the
 customer agreed, but not in a message that begins with "yes". All 45 are in
-[`graded_passes.md`](https://github.com/r28ai/charter/tree/main/harness/results/bench/tau/sonnet5-2026-10-25/graded_passes.md),
+[`graded_passes.md`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/tau/sonnet5-2026-10-25/graded_passes.md),
 each call with what the customer said before it, as they were read to reach these counts
-([`graded_passes.py`](https://github.com/r28ai/charter/tree/main/harness/bench/tau/graded_passes.py)).
+([`graded_passes.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/tau/graded_passes.py)).
 
 Rule 3 cost tasks. The rules arm scored 82 against stock's 93: it failed 19 tasks
 stock passed, 9 of them with a rule-3 refusal in the conversation and 10 with no
@@ -261,14 +261,14 @@ served over the two days, including episodes cut off by a limit and 17 of a seco
 trial that are left out; the subscription was charged nothing extra. The customer on
 Fireworks cost $0.73.
 
-Records: [`harness/results/bench/tau/`](https://github.com/r28ai/charter/tree/main/harness/results/bench/tau)
+Records: [`harness/results/bench/tau/`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/tau)
 (the Sonnet runs in `sonnet5-2026-10-25/`, with every conversation),
-code: [`harness/bench/tau/`](https://github.com/r28ai/charter/tree/main/harness/bench/tau).
+code: [`harness/bench/tau/`](https://github.com/nathanqueme/charter/tree/main/harness/bench/tau).
 
 The rules read the episode's session from Charter's per-call
 [`context`](/tools/wire-contract#per-call-context). When these runs were recorded
 they read it from a module-level `ContextVar`, which `context` replaced.
-[`replay_rules.py`](https://github.com/r28ai/charter/tree/main/harness/bench/tau/replay_rules.py)
+[`replay_rules.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/tau/replay_rules.py)
 replays every recorded call of the rules arm through the current code, on the
 episode's own database and with no model: in both runs that kept their
 conversations (`sonnet5-2026-10-25/` and `run2/`), all 1,703 replies, the 252
@@ -340,10 +340,10 @@ Handing a model every tool of a pack costs 1.5 to 7.5 times what the server cost
 that is [a loss](#where-charter-lost) unless the tools are narrowed to the job.
 
 Every row, with each layer's raw reply:
-[`harness/results/bench/same_calls.md`](https://github.com/r28ai/charter/tree/main/harness/results/bench/same_calls.md)
-and [`schema_size.md`](https://github.com/r28ai/charter/tree/main/harness/results/bench/schema_size.md);
-code: [`harness/bench/same_calls/`](https://github.com/r28ai/charter/tree/main/harness/bench/same_calls),
-[`schema_size.py`](https://github.com/r28ai/charter/tree/main/harness/bench/schema_size.py).
+[`harness/results/bench/same_calls.md`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/same_calls.md)
+and [`schema_size.md`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/schema_size.md);
+code: [`harness/bench/same_calls/`](https://github.com/nathanqueme/charter/tree/main/harness/bench/same_calls),
+[`schema_size.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/schema_size.py).
 
 ## Failures that come back as a success
 
@@ -366,7 +366,7 @@ label update for an id that does not exist with 200 and the request echoed back,
 and Calendar answers the instances of a missing event with 200 and an empty list.
 
 The per-API table, with the vendors' words and links:
-[`harness/results/bench/survey_200.md`](https://github.com/r28ai/charter/tree/main/harness/results/bench/survey_200.md).
+[`harness/results/bench/survey_200.md`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/survey_200.md).
 
 ## When the thing the task names is gone
 
@@ -411,12 +411,12 @@ Charter arm here hands the model every tool of each pack a task touches, which i
 on glm-5p3-flash and 10 times on Opus.
 
 Records and the hand-read labels, with the rubric:
-[`harness/results/bench/false_passes.md`](https://github.com/r28ai/charter/tree/main/harness/results/bench/false_passes.md),
-[`said_done.json`](https://github.com/r28ai/charter/tree/main/harness/results/bench/said_done.json),
-and for Opus [`false_passes_opus.md`](https://github.com/r28ai/charter/tree/main/harness/results/bench/false_passes_opus.md),
-[`said_done_opus.json`](https://github.com/r28ai/charter/tree/main/harness/results/bench/said_done_opus.json).
-Code: [`harness/bench/false_passes.py`](https://github.com/r28ai/charter/tree/main/harness/bench/false_passes.py),
-scenarios: [`t01_stale_ids.py`](https://github.com/r28ai/charter/tree/main/harness/src/charter_harness/scenarios/t01_stale_ids.py).
+[`harness/results/bench/false_passes.md`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/false_passes.md),
+[`said_done.json`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/said_done.json),
+and for Opus [`false_passes_opus.md`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/false_passes_opus.md),
+[`said_done_opus.json`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/said_done_opus.json).
+Code: [`harness/bench/false_passes.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/false_passes.py),
+scenarios: [`t01_stale_ids.py`](https://github.com/nathanqueme/charter/tree/main/harness/src/charter_harness/scenarios/t01_stale_ids.py).
 
 ## After a bad call
 
@@ -457,9 +457,9 @@ Two of glm-5p3-flash's answers say a second page "returned the same page": a cal
 that still breaks the contract is handed the same captured text again, where the
 real API would have sent the next page. The rubric for every answered episode, and
 each label with its reason:
-[`harness/results/bench/error_swap/answers.json`](https://github.com/r28ai/charter/tree/main/harness/results/bench/error_swap/answers.json);
-records and code: [`error_swap/`](https://github.com/r28ai/charter/tree/main/harness/results/bench/error_swap),
-[`error_swap.py`](https://github.com/r28ai/charter/tree/main/harness/bench/error_swap.py).
+[`harness/results/bench/error_swap/answers.json`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/error_swap/answers.json);
+records and code: [`error_swap/`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/error_swap),
+[`error_swap.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/error_swap.py).
 
 ## Scopes, and Google's security assessment
 
@@ -482,7 +482,7 @@ Charter asks for what the tools handed out need, from each method's accepted sco
 needs the assessment. Every tool's scopes were checked against Google's own API with
 a test account holding exactly each one
 (`scripts/live_google_scopes_check.py`, 209 of 209 pairs).
-Details: [`harness/results/bench/scopes_by_job.json`](https://github.com/r28ai/charter/tree/main/harness/results/bench/scopes_by_job.json).
+Details: [`harness/results/bench/scopes_by_job.json`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/scopes_by_job.json).
 
 ## Google Docs, through Charter and Composio
 
@@ -529,10 +529,10 @@ what Markdown cannot say, colour and a named range, and what its converter did n
 carry over, the footnote. Comments and suggestions were not tested: Google's API
 cannot create a suggestion, and a comment it creates is not anchored to text.
 
-Details: [`harness/results/bench/docs_coverage.md`](https://github.com/r28ai/charter/tree/main/harness/results/bench/docs_coverage.md),
-[`docs_edit_loss.json`](https://github.com/r28ai/charter/tree/main/harness/results/bench/docs_edit_loss.json);
-code: [`docs_coverage.py`](https://github.com/r28ai/charter/tree/main/harness/bench/docs_coverage.py),
-[`docs_edit_loss.py`](https://github.com/r28ai/charter/tree/main/harness/bench/docs_edit_loss.py).
+Details: [`harness/results/bench/docs_coverage.md`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/docs_coverage.md),
+[`docs_edit_loss.json`](https://github.com/nathanqueme/charter/tree/main/harness/results/bench/docs_edit_loss.json);
+code: [`docs_coverage.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/docs_coverage.py),
+[`docs_edit_loss.py`](https://github.com/nathanqueme/charter/tree/main/harness/bench/docs_edit_loss.py).
 
 ## Time and money per call
 
@@ -697,5 +697,5 @@ python bench/tau/replay_rules.py results/bench/tau/sonnet5-2026-10-25   # in a v
 The model runs need `FIREWORKS_API_KEY`; the trap campaign needs the harness's
 Slack and Linear accounts, the latency run its Slack and GitHub tokens, and the
 same-calls run every test account it touches, plus Composio's
-([harness/AGENTS.md](https://github.com/r28ai/charter/tree/main/harness/AGENTS.md)).
+([harness/AGENTS.md](https://github.com/nathanqueme/charter/tree/main/harness/AGENTS.md)).
 The Sonnet rows need a logged-in `claude` CLI.
