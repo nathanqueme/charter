@@ -182,10 +182,11 @@ small: the same
 [`api_key_tool_factory`](/reference/factories#api_key_tool_factory) call that
 every pack page prints in full, then one schema per endpoint.
 
-And you mostly do not write it yourself. [The pack-writing
-skill](/start/coding-agents#the-skill) is a single markdown file that gives a coding agent the order
-to work in and the reading it must not skip, which is the step that decides
-whether a pack is right. The [conformance suite](/guarantees/conformance) then
+And you mostly do not write it yourself. If the API has a machine-readable spec,
+[`charter draft`](/reference/cli#charter-draft) converts it into a pack in seconds. If it
+doesn't, [the pack-writing skill](/start/coding-agents#the-skill) is a single markdown file
+that gives a coding agent the order to work in and the reading it must not skip, which is
+the step that decides whether a pack is right. The [conformance suite](/guarantees/conformance) then
 holds the result to the same rules as the eighteen above.
 
 ### Improving existing packs

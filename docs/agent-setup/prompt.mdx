@@ -54,7 +54,9 @@ curl -fsSL https://docs.r28.ai/charter/skill.md \
 Use it for any API the user names, their own service included. The eighteen packs that
 ship with Charter are examples of the result.
 
-Load that skill before writing any pack. It is a checklist, and the first item — crawl every linked page of the API's documentation before modelling anything — is the one that decides whether the result is correct.
+If the API publishes a machine-readable spec (OpenAPI, Swagger, a Google discovery document or a GraphQL schema), do not write the pack yourself. Run `charter draft <spec> --pack <name>`, then use the skill to review the draft.
+
+If it does not, load the skill before writing the pack. It is a checklist, and the first item — crawl every linked page of the API's documentation before modelling anything — is the one that decides whether the result is correct.
 
 ## 3. Add these docs as a source
 
