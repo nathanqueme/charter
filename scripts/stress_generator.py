@@ -134,6 +134,8 @@ REGRESSIONS = {
     "miro": f"{_RAW}/miroapp/api-clients/1c61f315e70ce8af6326d33c857fd0229541230f/packages/generator/spec.json",
     # A spec published as several files, `paths` itself one of them.
     "splitwise": f"{_RAW}/splitwise/api-docs/f7bdbe2d639b74c649ad3971d68bc4b5262cbb2c/splitwise.yaml",
+    # An address that takes a name or a company: a rule on an object's own fields.
+    "lob": f"{_RAW}/lob/lob-openapi/d9847c72feda19a7ecd91c96ceeea5b20c7f0592/dist/lob-api-bundled.yml",
 }
 
 

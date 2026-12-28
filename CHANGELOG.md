@@ -9,6 +9,16 @@ here, with the migration in the same entry.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`charter draft` keeps the fields of an object that says which of them must
+  appear.** Lob's addresses take a name or a company (`anyOf: [{required: [name]},
+  {required: [company]}]` beside the fields). Anywhere but at the top of a body,
+  that rule was read as a union, so the address drafted as `Any`, or without some
+  of its fields, and a wrong one was sent instead of refused. The object now
+  drafts whole and the rule is listed for the review. Fields declared beside a
+  `oneOf` inside an `allOf` are in every variant too; they were dropped.
+
 ## [0.8.0] — 2026-12-23
 
 ### Added

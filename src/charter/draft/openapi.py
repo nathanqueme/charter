@@ -1529,7 +1529,7 @@ class Generator:
             name = self.component(key)
             return name, nullable, {}
 
-        node = self.deref(node)
+        node = self.without_presence_rules(self.deref(node), f"{parent}.{hint}")
 
         nullable = bool(node.get("nullable"))
         types = node.get("type")
@@ -1565,6 +1565,9 @@ class Generator:
             distributed = self.distribute_all_of(node)
             if distributed is not None:
                 return self.annotation(distributed, hint, parent, module, depth)
+            merged = self.merge_all_of(node, every_rule=True)
+            if merged is not None:
+                return self.annotation(merged, hint, parent, module, depth)
             self.note("Not expressed", f"{parent}.{hint}: allOf of non-objects, typed Any")
             return "Any", False, {}
 
@@ -1693,16 +1696,30 @@ class Generator:
             return "bool", nullable, {}
         return "Any", nullable, {}
 
-    def merge_all_of(self, node: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """``allOf`` of objects as one object; ``None`` if a member is not an object."""
+    def merge_all_of(
+        self, node: Dict[str, Any], every_rule: bool = False
+    ) -> Optional[Dict[str, Any]]:
+        """``allOf`` of objects as one object; ``None`` if a member is not an object.
+
+        A member's ``anyOf: [{required: [name]}, {required: [company]}]`` beside its
+        own properties (Lob's addresses) is a rule about them, not a union: it is
+        carried under ``_PRESENCE_RULES`` for :meth:`without_presence_rules`. A member
+        that is only such a rule makes this ``None``, since :meth:`distribute_all_of`
+        can enforce it as a union, unless ``every_rule``: inside another ``allOf``,
+        or beside a second choice, it cannot.
+        """
         merged: Dict[str, Any] = {"type": "object", "properties": {}, "required": []}
+        rules: List[List[List[str]]] = []
         members = node["allOf"]
         for member in members:
             member = self.deref(member)
             if "allOf" in member:
-                member = self.merge_all_of(member)
+                member = self.merge_all_of(member, every_rule=True)
                 if member is None:
                     return None
+            if member.get("properties") or every_rule:
+                member, found = _split_presence_rules(member)
+                rules += found
             if member.get("type") not in (None, "object") or any(
                 k in member for k in ("oneOf", "anyOf", "enum", "const", "items")
             ):
@@ -1720,7 +1737,28 @@ class Generator:
         merged["properties"].update(outer.pop("properties", None) or {})
         merged["required"] += [r for r in outer.pop("required", []) if r not in merged["required"]]
         merged.update(outer)
+        if rules:
+            merged[_PRESENCE_RULES] = rules
         return merged
+
+    def without_presence_rules(self, node: Dict[str, Any], where: str) -> Dict[str, Any]:
+        """An object without the rules that only say which of its fields must appear.
+
+        GitHub's reviewer request has properties, plus ``anyOf: [{required:
+        [reviewers]}, {required: [team_reviewers]}]``. Read as a union, the object
+        lost every property it had. It is the properties, and the rule goes to the
+        review.
+        """
+        if not node.get("properties"):
+            return node
+        node, rules = _split_presence_rules(node)
+        for alternatives in rules:
+            self.note(
+                "Cross-field rules in prose (ConflictsWith or a validator)",
+                f"{where}: one of these must be sent: "
+                + "; ".join(" and ".join(group) for group in alternatives),
+            )
+        return node
 
     def distribute_all_of(self, node: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """Shared fields beside one ``oneOf``, as a union of complete shapes.
@@ -1732,6 +1770,8 @@ class Generator:
         """
         members = node["allOf"]
         resolved = [self.deref(m) for m in members]
+        # A rule about a member's own properties is no choice: `merge_all_of` takes it.
+        resolved = [_split_presence_rules(m)[0] if m.get("properties") else m for m in resolved]
         choices = [i for i, m in enumerate(resolved) if m.get("oneOf") or m.get("anyOf")]
         if len(choices) != 1:
             return None
@@ -1745,6 +1785,9 @@ class Generator:
             return None
         choice = resolved[choices[0]]
         combinator = "oneOf" if choice.get("oneOf") else "anyOf"
+        if choice.get("properties"):
+            # What the choice declares beside its variants, every variant takes.
+            shared.append({k: v for k, v in choice.items() if k not in ("oneOf", "anyOf")})
         variants = [{"allOf": [*shared, variant]} for variant in choice[combinator]]
         outer = {k: v for k, v in node.items() if k != "allOf"}
         return {**outer, combinator: variants}
@@ -2141,6 +2184,7 @@ class Generator:
         resolved = node
         if "allOf" in node:
             resolved = self.merge_all_of(node) or node
+        resolved = self.without_presence_rules(resolved, key)
         for combinator in ("anyOf", "oneOf"):
             concrete = _concrete(node.get(combinator, []), self.deref)
             if len(concrete) == 1 and len(node[combinator]) > 1:
@@ -2191,6 +2235,7 @@ class Generator:
         module: str,
         preferred: Optional[str] = None,
     ) -> str:
+        node = self.without_presence_rules(node, f"{parent}.{hint}")
         shape = "model:" + _canonical(node)
         if shape in self.by_shape:
             name = self.by_shape[shape]
@@ -2757,18 +2802,7 @@ class Generator:
                     if shape is not None and ("style" in encoding or "explode" in encoding):
                         self.spelled(name, prop, encoding, shape)
             is_json = "json" in media or "form" in media
-            alternatives = _required_alternatives(resolved)
-            if alternatives:
-                # GitHub's reviewer request: properties, plus `anyOf: [{required:
-                # [reviewers]}, {required: [team_reviewers]}]`. The members only say
-                # which fields must appear, so the body is the properties, and the
-                # rule goes to the review.
-                resolved = {k: v for k, v in resolved.items() if k not in ("anyOf", "oneOf")}
-                self.note(
-                    "Cross-field rules in prose (ConflictsWith or a validator)",
-                    f"{name}: one of these must be sent: "
-                    + "; ".join(" and ".join(group) for group in alternatives),
-                )
+            resolved = self.without_presence_rules(resolved, name)
             # A body declared with no schema at all (GitHub's `repos/get-content`
             # lists `application/json` and nothing in it) has nothing to send either.
             empty = not schema or (
@@ -3236,19 +3270,27 @@ def _quoted(text: str) -> str:
     return json.dumps(text, ensure_ascii=False)
 
 
-def _required_alternatives(node: Dict[str, Any]) -> Optional[List[List[str]]]:
-    """The field sets of an ``anyOf``/``oneOf`` that only says which fields must
-    appear, beside an object's ``properties``; None for any other combinator."""
-    if not node.get("properties"):
-        return None
+# Where a merged ``allOf`` carries the rules of its members until they are noted.
+_PRESENCE_RULES = "x-charter-presence-rules"
+
+
+def _split_presence_rules(node: Dict[str, Any]) -> Tuple[Dict[str, Any], List[List[List[str]]]]:
+    """A schema without its ``anyOf``/``oneOf`` that only say which fields must
+    appear, and the field sets each allows. Any other combinator stays."""
+    rules = list(node.get(_PRESENCE_RULES) or [])
+    taken = {_PRESENCE_RULES}
     for combinator in ("anyOf", "oneOf"):
         members = node.get(combinator)
         if members and all(
-            isinstance(m, dict) and m.get("required") and set(m) <= {"required", "description"}
+            isinstance(m, dict)
+            and m.get("required")
+            and m.get("type") in (None, "object")
+            and set(m) <= {"required", "description", "title", "type"}
             for m in members
         ):
-            return [list(m["required"]) for m in members]
-    return None
+            rules.append([list(m["required"]) for m in members])
+            taken.add(combinator)
+    return {k: v for k, v in node.items() if k not in taken}, rules
 
 
 def _is_file(node: Dict[str, Any]) -> bool:

@@ -1963,6 +1963,112 @@ def test_a_body_that_only_names_which_fields_are_required_is_its_properties(pack
     assert "one of these must be sent: reviewers; team_reviewers" in capsys.readouterr().out
 
 
+_NAME_OR_COMPANY = [{"required": ["name"]}, {"type": "object", "required": ["company"]}]
+_NAMES = {
+    "type": "object",
+    "properties": {"name": {"type": "string"}, "company": {"type": "string"}},
+}
+_WHO = {**_NAMES, "anyOf": _NAME_OR_COMPANY}
+_STREET = {"type": "object", "properties": {"line1": {"type": "string"}}}
+_LINE1 = {"type": "object", "required": ["line1"]}
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        {**_WHO, "properties": {**_WHO["properties"], **_STREET["properties"]}, **_LINE1},
+        {"allOf": [_STREET, _WHO, _LINE1]},
+        {"allOf": [{"allOf": [_STREET, _WHO]}, _LINE1]},
+        {
+            "allOf": [
+                {"allOf": [_STREET, _NAMES, {"anyOf": _NAME_OR_COMPANY}]},
+                _LINE1,
+            ]
+        },
+        {"allOf": [_STREET, _WHO, _LINE1], "description": "Where to."},
+    ],
+    ids=["plain", "all_of", "nested_all_of", "rule_alone_in_a_nested_all_of", "described"],
+)
+@pytest.mark.parametrize("named", [True, False], ids=["component", "inline"])
+def test_a_nested_object_keeps_its_fields_beside_a_rule_on_which_must_appear(
+    packs_dir, capsys, address, named
+):
+    """Lob's addresses take a name or a company. The rule was read as a union, so an
+    address drafted as `Any`, or as `line1` alone, and the model guessed the rest."""
+    to = {"$ref": "#/components/schemas/Address"} if named else address
+    body = {"type": "object", "required": ["to"], "properties": {"to": to}}
+    spec = _spec(
+        {
+            "/cards": {
+                "post": {
+                    "operationId": "send",
+                    "summary": "Send",
+                    "requestBody": {"content": {"application/json": {"schema": body}}},
+                }
+            }
+        }
+    )
+    spec["components"] = {"schemas": {"Address": address}}
+    pack = _generate(packs_dir, "genwho", spec)
+    llm = pack.send.llm_schema()
+    sent = llm(to={"line1": "210 King St", "company": "Lob"}).to
+    assert (sent.line1, sent.name, sent.company) == ("210 King St", None, "Lob")
+    with pytest.raises(pydantic.ValidationError, match="line1"):
+        llm(to={"address": "210 King St", "name": "Ana"})
+    assert "one of these must be sent: name; company" in capsys.readouterr().out
+
+
+def test_two_rules_on_which_fields_must_appear_are_both_kept(packs_dir, capsys):
+    """Lob's address abroad: a name or a company, and a city with its state or a ZIP.
+    The rule that stands alone is enforced as a union; the other goes to the review."""
+    place = {"properties": {k: {"type": "string"} for k in ("city", "state", "zip")}}
+    rule = {"oneOf": [{"required": ["city", "state"]}, {"required": ["zip"]}]}
+    address = {"allOf": [{"allOf": [_STREET, place, _WHO]}, _LINE1, rule]}
+    body = {"type": "object", "required": ["to"], "properties": {"to": address}}
+    spec = _spec(
+        {
+            "/cards": {
+                "post": {
+                    "operationId": "send",
+                    "summary": "Send",
+                    "requestBody": {"content": {"application/json": {"schema": body}}},
+                }
+            }
+        }
+    )
+    llm = _generate(packs_dir, "genabroad", spec).send.llm_schema()
+    assert llm(to={"line1": "1 Rue X", "zip": "75001", "name": "Ana"}).to.name == "Ana"
+    with pytest.raises(pydantic.ValidationError):
+        llm(to={"line1": "1 Rue X", "city": "Paris", "name": "Ana"})
+    assert "one of these must be sent: name; company" in capsys.readouterr().out
+
+
+def test_fields_declared_beside_a_oneof_inside_an_allof_are_in_every_variant(packs_dir):
+    """What a choice declares beside its variants was dropped when they were distributed."""
+    kinds = [
+        {"type": "object", "required": [k], "properties": {k: {"type": "string"}}}
+        for k in ("email", "phone")
+    ]
+    contact = {
+        "allOf": [_STREET, {"properties": {"note": {"type": "string"}}, "oneOf": kinds}],
+    }
+    body = {"type": "object", "required": ["to"], "properties": {"to": contact}}
+    spec = _spec(
+        {
+            "/cards": {
+                "post": {
+                    "operationId": "send",
+                    "summary": "Send",
+                    "requestBody": {"content": {"application/json": {"schema": body}}},
+                }
+            }
+        }
+    )
+    llm = _generate(packs_dir, "gencontact", spec).send.llm_schema()
+    sent = llm(to={"line1": "x", "note": "Ring twice.", "phone": "1"}).to
+    assert (sent.line1, sent.note, sent.phone) == ("x", "Ring twice.", "1")
+
+
 def test_a_body_declared_without_a_schema_sends_nothing(packs_dir):
     """GitHub lists `application/json` with nothing in it on `GET /contents`."""
     spec = _spec(
