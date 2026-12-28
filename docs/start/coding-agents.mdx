@@ -17,11 +17,13 @@ The instructions live at that URL rather than in the prompt, so a prompt you pas
 | [These docs](#these-docs-as-a-source) | `llms.txt`, every page as markdown, a docs MCP server | your agent, per question | while you are reading |
 | [Charter's MCP server](/using/mcp) | serves Gmail, Slack and the rest as tools | an agent runtime | while your agent is running |
 
-The skill is the one to install first. It needs no server, no config file and no restart.
+If your API has a machine-readable spec, start with [`charter draft`](/reference/cli#charter-draft) instead. If it doesn't, start with the skill: it needs no server, no config file and no restart.
 
 ## The skill
 
-Eighteen packs will not cover the API you use. A pack is declarations, so an agent that knows the rules can write one for whatever you use, and the [conformance suite](/guarantees/conformance) gates the result. The skill is those rules, as one markdown file.
+Eighteen packs will not cover the API you use. If yours publishes a machine-readable spec (OpenAPI, Swagger, a Google discovery document or a GraphQL schema), you don't need an agent to write the tools: [`charter draft`](/reference/cli#charter-draft) converts the spec in seconds. No LLM writes them, so the same spec always gives the same tools.
+
+The skill is for the APIs that only have pages to read, and for changing a draft afterwards. A pack is declarations, so an agent that knows the rules can write one from those pages, and the [conformance suite](/guarantees/conformance) gates the result. The skill is those rules, as one markdown file.
 
 <CodeGroup>
 

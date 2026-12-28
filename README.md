@@ -47,8 +47,11 @@ charter draft https://resend.com/openapi.json --pack resend
 charter resend
 ```
 
+No LLM writes them, so the same spec always gives the same tools.
+
 `charter draft` also reads Swagger 2.0, Google discovery documents and GraphQL schemas; a YAML
-spec needs `charter-ai[yaml]`.
+spec needs `charter-ai[yaml]`. If an API has no machine-readable spec,
+[see here](https://docs.r28.ai/charter/start/coding-agents#the-skill).
 
 **Charter makes your tools usable in all the ways you use them**: as a CLI, as an MCP, or in your
 agent harness (Claude Code, Hermes, [LangChain](#use-with-your-framework)...).
